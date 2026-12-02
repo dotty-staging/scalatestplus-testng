@@ -129,7 +129,7 @@ class TestNGWrapperSuite(xmlSuiteFilenames: List[String]) extends TestNGSuite {
     xmlSuiteFilenames.foreach( { name => 
         val f = new File( name )
         if( ! f.exists ) throw new FileNotFoundException( f.getAbsolutePath )
-        files add name
+        files.add(name)
       } 
     )
     testng.setTestSuites(files)

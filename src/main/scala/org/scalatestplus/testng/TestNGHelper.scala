@@ -80,7 +80,7 @@ private[testng] object TestNGHelper {
 
   object EncodedOrdering extends Ordering[String] {
     def compare(x: String, y: String): Int = {
-      decode(x) compareTo decode(y)
+      decode(x).compareTo(decode(y))
     }
   }
 
