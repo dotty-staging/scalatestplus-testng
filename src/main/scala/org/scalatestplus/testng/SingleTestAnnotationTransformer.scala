@@ -24,7 +24,7 @@ import java.lang.reflect.Constructor
 // doesn't show up in Scaladoc, and not part of the ScalaTest API. This is part of its implementation.
 // Probably might work as private[testng], but not sure and right before the release.
 private[testng] class SingleTestAnnotationTransformer(testName: String) extends IAnnotationTransformer {
-  override def transform( annotation: ITestAnnotation, testClass: java.lang.Class[_], testConstructor: Constructor[_], testMethod: Method): Unit = {
+  override def transform( annotation: ITestAnnotation, testClass: java.lang.Class[?], testConstructor: Constructor[?], testMethod: Method): Unit = {
     if (testName != testMethod.getName) 
       annotation.setGroups(Array("org.scalatestplus.testng.singlemethodrun.methodname"))
   }
